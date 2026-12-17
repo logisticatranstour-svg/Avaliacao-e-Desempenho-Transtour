@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avaliação de Desempenho | Trans Tour</title><link rel="stylesheet" href="style.css"></head>
+<title>Avaliação de Desempenho | Trans Tour</title><link rel="stylesheet" href="style.css?v=20261217b"></head>
 <body><header class="masthead"><img src="logo-transtour.webp" alt="Trans Tour Logística"><div><strong>Avaliação de Desempenho</strong><small>Gestão de pessoas · acesso restrito</small></div><button id="logout" hidden>Sair</button></header>
 <main>
   <section id="setup" class="card" hidden><h1>Configuração pendente</h1><p>Preencha <code>config.js</code> com os dados do aplicativo Web do Firebase da Trans Tour.</p></section>
@@ -19,7 +19,7 @@
       <section id="performance"><h2>Critérios · notas de 0 a 10</h2><p class="hint">O resultado preliminar usa as dez notas do gestor. O RH também atribui notas para Assiduidade e Pontualidade; a média das duas avaliações é usada com o mesmo peso do critério.</p><div id="criteria"></div></section>
       <section id="questionsPreview" hidden><h2>Questionário do colaborador</h2><p class="hint">O link individual será enviado ao endereço informado; depois da resposta, o gestor registra suas considerações.</p><ol id="questionList"></ol></section>
       <section id="managerFields"><h2>Registro e acompanhamento</h2><label>Observações e evidências<textarea name="notes" maxlength="2000" rows="4"></textarea></label>
-        <fieldset><legend>Plano de melhoria</legend><label>O que desenvolver<input name="goal" maxlength="500"></label><label>Ação recomendada<textarea name="action" maxlength="800" rows="3"></textarea></label><label>Responsável<input name="owner" maxlength="120"></label></fieldset></section>
+        <fieldset><legend>Plano de melhoria</legend><label>O que desenvolver<input name="goal" maxlength="500"></label><label>Ação recomendada<textarea name="action" maxlength="800" rows="3"></textarea></label><label>Responsável pelo plano de melhoria<input id="planOwner" name="owner" maxlength="120"></label></fieldset></section>
       <p id="formError" role="alert"></p><button type="submit" id="submit" class="primary">Registrar avaliação</button><p class="hint">As notificações das etapas são enviadas pelo gatilho do Apps Script.</p>
     </form><aside class="card summary" id="scoreSummary"><h2>Resultado preliminar</h2><div class="big" id="scoreTotal">—/100</div><p id="scoreClass">Aguardando notas</p><p class="hint">Pesos preservados: soma 65, normalizada para 100.</p></aside></section>
     <section id="historyPage" class="card" hidden><h1>Histórico de avaliações</h1><div id="summary" class="cards" role="group" aria-label="Filtrar por andamento">
@@ -31,4 +31,4 @@
       <p id="historyStatus" role="status"></p><div id="assessmentList"></div>
     </section>
   </div>
-</main><script src="scoring.js?v=20261217"></script><script src="questionnaires.js?v=20261217"></script><script type="module" src="app.js?v=20261217"></script></body></html>
+</main><script src="scoring.js?v=20261217"></script><script src="questionnaires.js?v=20261217"></script><script type="module" src="app.js?v=20261217b"></script></body></html>

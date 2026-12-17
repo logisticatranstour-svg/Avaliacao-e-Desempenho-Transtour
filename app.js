@@ -38,6 +38,7 @@ function boot() {
     if ($('assessmentForm').dataset.saved === 'yes') {
       $('assessmentForm').reset(); document.querySelectorAll('#criteria select').forEach(s => { s.value = ''; });
       $('assessmentForm').dataset.saved = ''; $('submit').disabled = false; $('formError').textContent = '';
+      $('planOwner').value = userName();
       configureType(); updateScore();
     }
     page('new');
@@ -63,6 +64,7 @@ function boot() {
       }
       $('identity').textContent = `${userName()} · ${role()}`;
       $('evaluatorName').textContent = userName();
+      $('planOwner').value = userName();
       $('tabNew').hidden = !canCreate();
       $('app').hidden = false;
       page(canCreate() ? 'new' : 'history');
@@ -236,9 +238,10 @@ function boot() {
     for (const [key, question] of Object.entries(item.questionnaireLabels || {})) {
       const p = document.createElement('p'); p.textContent = `${question} — ${item.questionnaireAnswers?.[key] || 'Sem resposta'}`; form.append(p);
     }
-    for (const [key, label] of [['notes','Observações e evidências'],['goal','O que desenvolver'],['action','Ação recomendada'],['owner','Responsável']]) {
+    for (const [key, label] of [['notes','Observações e evidências'],['goal','O que desenvolver'],['action','Ação recomendada'],['owner','Responsável pelo plano de melhoria']]) {
       const node = document.createElement('label'); node.textContent = label;
-      const field = document.createElement('textarea'); field.name = key; field.required = true; field.rows = 2; field.maxLength = key === 'notes' ? 2000 : 800;
+      const field = document.createElement('textarea'); field.name = key; field.required = true; field.rows = 2; field.maxLength = key === 'notes' ? 2000 : key === 'owner' ? 120 : 800;
+      if (key === 'owner') field.value = userName();
       node.append(field); form.append(node);
     }
     const button = document.createElement('button'); button.className = 'primary'; button.textContent = 'Encaminhar ao RH';
