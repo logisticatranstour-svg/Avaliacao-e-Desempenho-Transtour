@@ -303,12 +303,13 @@ function boot() {
 
 function renderReport(pop, record, showReview) {
   const { CRITERIA, RH_KEYS, calculate } = globalThis.TT_SCORING;
-  const d = pop.document; d.open(); d.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório · Trans Tour</title><style>@page{size:A4;margin:14mm}body{font:11pt/1.4 Arial;color:#173047;max-width:190mm;margin:20px auto}h1{color:#176da6;border-bottom:3px solid #df343d}h2{font-size:13pt;color:#176da6;margin-top:22px}table{width:100%;border-collapse:collapse;font-size:10pt}th,td{padding:6px;border:1px solid #cbd9e3;text-align:left}th{background:#eaf4fa}.actions{background:#edf4f9;padding:12px}.pre{white-space:pre-wrap}.logo{width:100px;height:90px;object-fit:contain;float:right}@media print{.actions{display:none}}</style></head><body></body></html>');d.close();
+  const d = pop.document; d.open(); d.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Relatório · Trans Tour</title><style>@page{size:A4;margin:14mm}body{font:11pt/1.4 Arial;color:#173047;max-width:190mm;margin:20px auto}.report-header{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px;border-bottom:3px solid #df343d;padding-bottom:8px;margin-bottom:16px}h1{color:#176da6;margin:0;line-height:1.2}h2{font-size:13pt;color:#176da6;margin-top:22px}table{width:100%;border-collapse:collapse;font-size:10pt}th,td{padding:6px;border:1px solid #cbd9e3;text-align:left}th{background:#eaf4fa}.actions{background:#edf4f9;padding:12px}.pre{white-space:pre-wrap}.logo{width:100px;height:90px;object-fit:contain;display:block}@media print{.actions{display:none}.report-header{break-inside:avoid}}</style></head><body></body></html>');d.close();
   const body=d.body;
   const actions=d.createElement('div');actions.className='actions';
   const print=d.createElement('button');print.textContent='Imprimir / salvar PDF';print.onclick=()=>pop.print();actions.append(print);body.append(actions);
-  const logo=d.createElement('img');logo.className='logo';logo.src=new URL('logo-transtour.webp',location.href).href;logo.alt='Trans Tour';body.append(logo);
-  const h1=d.createElement('h1');h1.textContent=`${TYPES[record.type] || record.type} · Trans Tour`;body.append(h1);
+  const header=d.createElement('header');header.className='report-header';
+  const h1=d.createElement('h1');h1.textContent=`${TYPES[record.type] || record.type} · Trans Tour`;header.append(h1);
+  const logo=d.createElement('img');logo.className='logo';logo.src=new URL('logo-transtour.webp',location.href).href;logo.alt='Trans Tour';header.append(logo);body.append(header);
   const meta=d.createElement('p');meta.textContent=`Colaborador: ${record.employee} · Cargo: ${record.position} · Setor: ${record.department}\nPeríodo: ${record.periodStart} a ${record.periodEnd} · Gestor: ${record.evaluator}`;meta.className='pre';body.append(meta);
   const section=(title,value)=>{const h=d.createElement('h2');h.textContent=title;const p=d.createElement('p');p.className='pre';p.textContent=value||'Aguardando registro.';body.append(h,p);};
   if(record.type==='DESEMPENHO'){
